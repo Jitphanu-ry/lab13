@@ -21,3 +21,36 @@ int main()
     }while(s != 0 || x != 0 || y != 0);
     return 0;
 }
+
+void updateImage(bool img[N][M],int s,int x,int y){
+    for(int i=0;i < N;i++){
+        for (int j=0;j < M;j++){
+            if(sqrt(pow((i-x),2)+pow((j-y),2)) <= s-1){
+                img[i][j] = true;
+            }
+        }
+    }
+}
+
+void showImage(const bool img[N][M]){
+    for(int j = 0;j<M+2;j++){
+        cout << "-";
+    }
+    cout << endl;
+    for(int i=0;i<N;i++){
+        cout << "|";
+        for(int j=0;j<M;j++){
+            if(img[i][j] == true){
+                cout << "*";
+            }else{
+                cout << " ";
+            }
+        }
+        cout << "|";
+        cout << endl;
+    }
+    for(int j = 0;j<M+2;j++){
+        cout << "-";
+    }
+    cout << endl;
+}
